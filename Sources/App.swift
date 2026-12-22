@@ -8,6 +8,7 @@ struct Car: Identifiable, Codable {
     var favori = false
     var photo: Data?
     var style: String?
+    var modele3D: String?
 }
 
 @Observable final class Store {
