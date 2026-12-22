@@ -7,6 +7,7 @@ struct Car: Identifiable, Codable {
     var km = "", couleur = "", plaque = "", notes = ""
     var favori = false
     var photo: Data?
+    var style: String?
 }
 
 @Observable final class Store {
@@ -29,7 +30,8 @@ struct Car: Identifiable, Codable {
     var body: some Scene {
         WindowGroup {
             TabView {
-                Tab("Garage", systemImage: "car.fill") { GarageView(favOnly: false) }
+                Tab("Garage", systemImage: "door.garage.closed") { ShowroomView() }
+                Tab("Liste", systemImage: "square.grid.2x2.fill") { GarageView(favOnly: false) }
                 Tab("Favorites", systemImage: "star.fill") { GarageView(favOnly: true) }
             }
             .tabBarMinimizeBehavior(.onScrollDown)
@@ -73,7 +75,7 @@ struct GarageView: View {
                         description: Text("Touche + pour en ajouter une."))
                 }
             }
-            .navigationTitle(favOnly ? "Favorites" : "Mon Garage")
+            .navigationTitle(favOnly ? "Favorites" : "Voitures")
             .searchable(text: $query)
             .toolbar {
                 Button("Ajouter", systemImage: "plus") { edited = Car() }
@@ -132,6 +134,9 @@ struct EditView: View {
                     field("Carburant", $car.carburant)
                     field("Kilométrage", $car.km)
                     field("Couleur", $car.couleur)
+                    Picker("Silhouette 3D", selection: Binding(get: { car.style ?? "Berline" }, set: { car.style = $0 })) {
+                        ForEach(["Berline", "Citadine", "SUV", "Sportive"], id: \.self) { Text($0) }
+                    }
                     field("Immatriculation", $car.plaque)
                     TextField("Notes", text: $car.notes, axis: .vertical)
                     Toggle("Favorite", isOn: $car.favori)
