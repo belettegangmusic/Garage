@@ -13,8 +13,7 @@ struct ShowroomView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [Color(white: 0.02), Color(red: 0.1, green: 0.13, blue: 0.2), .black],
-                           startPoint: .top, endPoint: .bottom).ignoresSafeArea()
+            DecorGarage()
             if store.cars.isEmpty {
                 Button("Garer ma première voiture") { edited = Car() }
                     .buttonStyle(.glassProminent).controlSize(.large)
@@ -192,5 +191,23 @@ struct Modele3D: View {
         camera.eulerAngles.x = -0.17
         scene.rootNode.addChildNode(camera)
         return scene
+    }
+}
+
+struct DecorGarage: View {
+    var body: some View {
+        GeometryReader { g in
+            VStack(spacing: 0) {
+                LinearGradient(colors: [Color(white: 0.07), Color(white: 0.16)], startPoint: .top, endPoint: .bottom)
+                    .overlay(alignment: .top) {
+                        Capsule().fill(.white).frame(width: g.size.width * 0.5, height: 6)
+                            .shadow(color: .white, radius: 30).padding(.top, 70)
+                    }
+                    .frame(height: g.size.height * 0.55)
+                LinearGradient(colors: [Color(white: 0.24), Color(white: 0.05)], startPoint: .top, endPoint: .bottom)
+                    .overlay(alignment: .top) { Color.white.opacity(0.15).frame(height: 1) }
+            }
+        }
+        .ignoresSafeArea()
     }
 }

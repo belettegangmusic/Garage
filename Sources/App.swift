@@ -76,7 +76,7 @@ struct GarageView: View {
                         description: Text("Touche + pour en ajouter une."))
                 }
             }
-            .navigationTitle(favOnly ? "Favorites" : "Voitures")
+            .navigationTitle(favOnly ? "Favorites" : "Garage")
             .searchable(text: $query)
             .toolbar {
                 Button("Ajouter", systemImage: "plus") { edited = Car() }
